@@ -11,10 +11,11 @@
 }
 
 .modal {
+  margin-top: 50px;
   display: flex;
   flex-direction: column;
   width: min(100%, 1000px);
-  max-height: 90vh;
+  height: 80vh;
   overflow: hidden;
   border-radius: 16px;
   background: #fff;

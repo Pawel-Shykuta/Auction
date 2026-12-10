@@ -14,7 +14,6 @@ export default function LogoForPhones() {
 
         <BurgerMenu />
       </div>
-
       <h3>Navigation menu</h3>
     </div>
   );

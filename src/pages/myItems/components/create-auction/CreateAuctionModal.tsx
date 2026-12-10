@@ -52,7 +52,7 @@ const CreateAuctionModal = ({ item, onClose }: CreateAuctionModalProps) => {
             {isCreated ? "Item listed" : "List item for auction"}
           </h2>
           <Button
-            text="Close"
+            text="✖️"
             className={styles.close_button}
             aria-label="Close listing dialog"
             autoFocus
@@ -81,7 +81,10 @@ const CreateAuctionModal = ({ item, onClose }: CreateAuctionModalProps) => {
               />
             </div>
           ) : (
-            <AuctionListingForm item={item} onCreated={() => setIsCreated(true)} />
+            <AuctionListingForm
+              item={item}
+              onCreated={() => setIsCreated(true)}
+            />
           )}
         </div>
       </section>

@@ -4,6 +4,7 @@ import { useAuctionDetailsStore } from "@/store/useAuctionDetailsStore";
 import { useAuctionsStore } from "@/store/useAuctionsStore";
 import { useNotificationsUiStore } from "@/store/useNotificationsUiStore";
 import Button from "@/components/ui/Button";
+import { useHeaderStore } from "@/store/useHeaderStore";
 
 const MessageMenu = () => {
   const setActiveItemId = useAuctionDetailsStore(
@@ -12,6 +13,7 @@ const MessageMenu = () => {
   const { messages } = useMessageStore();
   const auctions = useAuctionsStore((state) => state.auctions);
   const { closeShowMessage } = useNotificationsUiStore();
+  const { changeHeaderIsOpen } = useHeaderStore();
 
   const showItem = (event: React.MouseEvent, auctionId: string) => {
     event.stopPropagation();
@@ -20,6 +22,7 @@ const MessageMenu = () => {
 
     setActiveItemId(item?.id ?? null);
     closeShowMessage();
+    changeHeaderIsOpen();
   };
 
   return (
