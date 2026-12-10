@@ -19,9 +19,9 @@ const FavoriteButton = () => {
       aria-pressed={likedMenuOpen}
     >
       {likedMenuOpen ? (
-        <FaHeart className={styles.heartIcon} />
+        <FaHeart className={styles.icon} />
       ) : (
-        <FaRegHeart className={styles.heartIcon} />
+        <FaRegHeart className={styles.icon} />
       )}
 
       <p>Favorites</p>

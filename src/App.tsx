@@ -10,6 +10,7 @@ import { HowItWorks } from "./pages/howItWorks/howItWorks";
 import { useEffect } from "react";
 import { useHeaderStore } from "./store/useHeaderStore";
 import NotFound from "./pages/notFound/notFound";
+import MyItems from "./pages/myItems/myItems";
 
 function App() {
   const activeItem = useActiveAuction();
@@ -32,6 +33,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/browse" element={<Browse />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/My-items" element={<MyItems />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         {activeItem && <ActiveAuction />}

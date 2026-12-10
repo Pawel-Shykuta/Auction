@@ -1,4 +1,5 @@
 import styles from "../AuctionList.module.scss";
+
 import type { Auction } from "@/entities/auction/auction.types";
 import { useAuctionDetailsStore } from "@/store/useAuctionDetailsStore";
 import { useFavoritesStore } from "@/store/useFavoritesStore";

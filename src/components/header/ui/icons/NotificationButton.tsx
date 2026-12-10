@@ -1,14 +1,15 @@
 import { useEffect, useRef } from "react";
-import { BiBell } from "react-icons/bi";
-
-import Button from "@/components/ui/Button";
 import { useNotificationsUiStore } from "@/store/useNotificationsUiStore";
-
+import { BiBell } from "react-icons/bi";
+import Button from "@/components/ui/Button";
 import MessageMenu from "../messageMenu/messageMenu";
 import styles from "./icons.module.scss";
+import { useMessageStore } from "@/store/useMessageStore";
 
 const NotificationButton = () => {
   const showMessage = useNotificationsUiStore((state) => state.showMessage);
+  const { countMessage, countMessageReset } = useMessageStore();
+
   const changeShowMessage = useNotificationsUiStore(
     (state) => state.changeShowMessage,
   );
@@ -17,6 +18,11 @@ const NotificationButton = () => {
   );
 
   const windowRef = useRef<HTMLDivElement>(null);
+
+  const changeShowMessageFun = () => {
+    changeShowMessage();
+    countMessageReset();
+  };
 
   useEffect(() => {
     const closeMessageWindow = (event: MouseEvent) => {
@@ -44,15 +50,19 @@ const NotificationButton = () => {
   return (
     <div className={styles.iconsWrapper} ref={windowRef}>
       <Button
-        className={styles.iconButton}
+        className={`${styles.iconButton} ${styles.iconsWrapper}`}
         aria-label="Notifications"
         aria-expanded={showMessage}
-        onClick={changeShowMessage}
+        onClick={changeShowMessageFun}
       >
-        <BiBell className={styles.bellIcon} />
-        <p>Notifications</p>
-      </Button>
+        <BiBell className={styles.icon} />
 
+        <p>Notifications</p>
+
+        {countMessage > 0 && (
+          <span className={styles.messageCount}>{countMessage}</span>
+        )}
+      </Button>
       {showMessage && <MessageMenu />}
     </div>
   );

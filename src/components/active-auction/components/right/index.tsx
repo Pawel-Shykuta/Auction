@@ -5,7 +5,6 @@ import BidBlock from "./BidBlock/bidBlock";
 
 export const RightContainer = () => {
   const item = useActiveAuction();
-
   return (
     <section className={styles.right_container}>
       <div className={styles.item_desc}>

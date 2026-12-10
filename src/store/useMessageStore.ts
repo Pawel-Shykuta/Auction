@@ -12,6 +12,8 @@ export interface Message {
 interface MessageStore {
   messages: Message[];
   addMessage: (message: Message) => void;
+  countMessage: number;
+  countMessageReset: () => void;
 }
 
 export const useMessageStore = create<MessageStore>()((set) => ({
@@ -41,9 +43,12 @@ export const useMessageStore = create<MessageStore>()((set) => ({
       link: "",
     },
   ],
+  countMessage: 3,
 
+  countMessageReset: () => set({ countMessage: 0 }),
   addMessage: (message) =>
     set((state) => ({
       messages: [message, ...state.messages],
+      countMessage: (state.countMessage += 1),
     })),
 }));

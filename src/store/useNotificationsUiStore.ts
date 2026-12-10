@@ -12,7 +12,6 @@ export const useNotificationsUiStore = create<NotificationsUiState>()(
 
     changeShowMessage: () =>
       set((state) => ({ showMessage: !state.showMessage })),
-
     closeShowMessage: () => set({ showMessage: false }),
   }),
 );
