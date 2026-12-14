@@ -46,14 +46,11 @@ export const useAuctionsStore = create<AuctionsState>()((set, get) => ({
   placeBid: (id, bid, bidderName = "Me") => {
     const state = get();
     const auction = state.auctions.find((item) => item.id === id);
-    const newBidId = String(Date.now());
-
     if (!auction) {
       return { success: false, reason: "NOT_FOUND" };
     }
 
     const validationResult = validateBid(auction, bid);
-
     if (!validationResult.valid) {
       return {
         success: false,
@@ -65,19 +62,30 @@ export const useAuctionsStore = create<AuctionsState>()((set, get) => ({
     const currBidHistory = auction.bidHistory.find(
       (el) => el.id === currAuctionHistory?.bidId,
     );
-
     const amountToPay = currBidHistory ? bid - currBidHistory.amount : bid;
-
     if (amountToPay <= 0) return { success: false, reason: "TOO_LOW" };
 
-    if (!useBalanceStore.getState().payment(amountToPay)) {
-      return { success: false, reason: "INSUFFICIENT_FUNDS" };
+    if (bidderName === "Me") {
+      if (!useBalanceStore.getState().payment(amountToPay)) {
+        return { success: false, reason: "INSUFFICIENT_FUNDS" };
+      }
     }
+
+    const now = Date.now();
+    const endTime = new Date(auction.endTime).getTime();
+    const remainingTime = endTime - now;
+    const shouldExtend = remainingTime > 0 && remainingTime <= 2 * 60 * 1000;
+    const newEndTime = shouldExtend
+      ? new Date(now + 2 * 60 * 1000).toISOString()
+      : auction.endTime;
+
+    const newBidId = String(Date.now());
 
     const updatedAuction: Auction = {
       ...auction,
       currentBid: bid,
       totalBids: auction.totalBids + 1,
+      endTime: newEndTime,
       bidHistory: [
         {
           id: newBidId,

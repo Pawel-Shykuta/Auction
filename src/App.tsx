@@ -14,7 +14,6 @@ import MyItems from "./pages/myItems/myItems";
 
 function App() {
   const activeItem = useActiveAuction();
-
   const { headerIsOpen } = useHeaderStore();
 
   useEffect(() => {

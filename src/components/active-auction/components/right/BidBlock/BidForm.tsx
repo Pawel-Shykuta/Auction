@@ -6,6 +6,7 @@ import { MIN_BID_STEP } from "@/features/auction-bidding/model/validateBid";
 import styles from "./bidBlock.module.scss";
 import Input from "@/components/ui/input";
 import Button from "@/components/ui/Button";
+import CustomerBrain from "@/BotCustomer/Custtomer";
 
 interface BidFormProps {
   currentBid: number;
@@ -34,7 +35,6 @@ const BidForm = ({
     const bidAmount = Number(bidInput);
 
     setErrorMessage("");
-
     if (!item?.id) {
       return;
     }
@@ -67,6 +67,8 @@ const BidForm = ({
       date: "Just now",
       link: "",
     });
+
+    CustomerBrain(item.id);
   };
 
   return (

@@ -10,10 +10,14 @@ const BidHistory = () => {
   return (
     <div className={styles.bid_history}>
       <h1>Bids History</h1>
-
       <ul>
         {item?.bidHistory.map((bid) => (
-          <li key={bid.id}>
+          <li
+            key={bid.id}
+            style={{
+              border: bid.bidderName === "Me" ? "1px solid green" : "",
+            }}
+          >
             <span>
               <GoPerson className={styles.icon} /> {bid.bidderName}
             </span>
